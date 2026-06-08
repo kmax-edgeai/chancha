@@ -1,0 +1,23 @@
+app = "chancha-api"
+primary_region = "gru"          # São Paulo — closest to Lima
+
+[build]
+  dockerfile = "../packages/api/Dockerfile"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[env]
+  NODE_ENV = "production"
+
+[[vm]]
+  size = "shared-cpu-1x"        # ~$3/mo to start, upgrade when needed
+  memory = "256mb"
